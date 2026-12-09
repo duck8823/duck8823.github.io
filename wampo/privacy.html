@@ -172,6 +172,7 @@
         <h2>How we use location</h2>
         <p>Location is used only for the features above. We do not use it for ads, marketing, or to build a list of who walked where.</p>
         <p>If you choose Always Allow, the app can keep recording the route while the phone is in your pocket. You can still start a walk with While Using the App.</p>
+        <p>The Android version does not ask for background location access. When you start a walk, a notification shows that recording is on, and the route keeps recording while the phone is in your pocket. Recording stops when you end the walk.</p>
       </section>
 
       <section id="group">
@@ -181,6 +182,7 @@
 
         <h3>Sign-in</h3>
         <p>We use Sign in with Apple with Firebase Authentication. Firebase Authentication stores the user identifier issued by Apple and the email address Apple provides (an Apple relay address if you choose Hide My Email). Wampo does not use this email address for any feature and does not contact you with it.</p>
+        <p>On the Android version, you sign in with Google. Firebase Authentication stores the user identifier issued by Google and the email address Google provides. Wampo does not use this email address for any feature and does not contact you with it. If Apple and Google sign-in provide the same email address, they become the same Wampo account.</p>
 
         <h3>What you share in a group</h3>
         <p>What you put in a group is visible to that group's members. It is not shown to anyone outside the group.</p>
@@ -201,6 +203,7 @@
 
         <h3>Buying Plus</h3>
         <p>You buy Plus on the App Store. If you are not signed in, you buy with an anonymous identifier that RevenueCat creates. When you sign in, that purchase is tied to your Wampo account. RevenueCat receives an identifier used to match the purchase (the anonymous identifier before you sign in, your Wampo user identifier after) and the App Store purchase record. Our server stores the purchase records that RevenueCat sends (including purchases made with an anonymous identifier before signing in), your Plus status, its expiry, when it was checked, and a record linking the group to the purchase. Purchase records with an anonymous identifier are used only to tie Plus to the account you later sign in with. If you restore a purchase from a different Wampo account with the same Apple Account, the purchase moves to that account. Neither Wampo nor RevenueCat receives your payment details, such as card numbers.</p>
+        <p>On the Android version, you buy Plus on Google Play. RevenueCat receives the Google Play purchase record instead of the App Store purchase record. With the same Wampo account, Plus bought on either the App Store or Google Play works on both iPhone and Android. Neither Wampo nor RevenueCat receives your payment details, such as card numbers.</p>
       </section>
 
       <section id="external">
@@ -300,6 +303,19 @@
             <dd><a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">https://www.apple.com/legal/privacy/</a></dd>
           </article>
           <article class="svc">
+            <h4>Google (Android version)<span class="badge">sign-in, purchases, app integrity</span></h4>
+            <dt>Services</dt>
+            <dd>Google sign-in, Google Play purchases (Google Play Billing), Play Integrity, place names (Android reverse geocoding)</dd>
+            <dt>Data</dt>
+            <dd>Information for sign-in and purchases, and information that confirms the app is genuine. To show a place name, the latitude and longitude of that place</dd>
+            <dt>Purpose</dt>
+            <dd>Sign-in on the Android version, buying Plus, blocking illegitimate requests (App Check), and showing place names for walks and weather locations</dd>
+            <dt>Recipient</dt>
+            <dd>Google LLC (United States)</dd>
+            <dt>Policy</dt>
+            <dd><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">https://policies.google.com/privacy</a></dd>
+          </article>
+          <article class="svc">
             <h4>Firebase AI Logic / Google Gemini<span class="badge">older-version walk comments</span></h4>
             <dt>When sent</dt>
             <dd>only with separate consent and after a completed walk reaches 20 minutes of total elapsed time</dd>
@@ -361,6 +377,7 @@
           <li>Google LLC (Firebase, Google Maps)</li>
           <li>RevenueCat, Inc. (checking Plus purchases)</li>
           <li>Apple Inc. (sign-in, purchases, notifications)</li>
+          <li>Google LLC (sign-in and Google Play purchases on the Android version)</li>
           <li>Resend (delivering in-app contact email)</li>
         </ul>
         <p>The United States has no comprehensive federal privacy law equivalent to Japan's Act on the Protection of Personal Information; it has sector-specific federal laws and state laws. For details, see the Personal Information Protection Commission of Japan's <a href="https://www.ppc.go.jp/enforcement/infoprovision/laws/offshore_report_america/" target="_blank" rel="noopener">overview of the United States</a> (in Japanese).</p>
@@ -377,6 +394,7 @@
           <li>Usage analytics: turn it off in Settings to withdraw consent. After that, we do not send new data to Firebase Analytics. How long Google keeps older data follows Google's policy.</li>
           <li>Only in feature-bearing versions 1.16.0 (212) and earlier — Walk comments: turn this off in Settings to stop sending later walk categories to Gemini. The app will show an on-device template, as it does for walks under 20 minutes.</li>
           <li>Location, camera, photos, notifications, microphone, and speech recognition: you can turn off access for this app in iOS Settings at any time.</li>
+          <li>On the Android version, you can turn off access for this app in Android Settings at any time.</li>
         </ul>
         <h3>Deleting your account</h3>
         <p>Go to Settings → Account → Delete account. We accept the request after you sign in again to confirm it is you. Once accepted, deletion continues even if you close the app. We aim to finish within 30 days of acceptance. If it cannot proceed automatically, the app tells you to contact us, and we finish it once you do.</p>
@@ -386,6 +404,7 @@
           <li>Copies on the owner's device: copies of walks, updates, and replies you sent about the owner's dog that already reached the owner's device are deleted the next time that device opens the app signed in. Copies restored from a backup are deleted the same way.</li>
           <li>If you are the admin of a group, that group is disbanded first.</li>
           <li>Your App Store subscription is not canceled automatically. Cancel it in the App Store.</li>
+          <li>Your Google Play subscription is not canceled automatically either. Cancel it in Google Play subscriptions.</li>
           <li>Walk records and photos on this device are not deleted. To delete them, delete the app or remove them separately.</li>
         </ul>
       </section>
@@ -412,6 +431,7 @@
         <ul class="bullets">
           <li>How to ask: email <a href="mailto:duck8823@gmail.com">duck8823@gmail.com</a> with what you would like us to do.</li>
           <li>Identity check: please send it from the Apple email address you use to sign in (the relay address if you chose Hide My Email). If we cannot confirm it is you, we may ask for more information.</li>
+          <li>If you sign in on the Android version, please send it from the Google email address you use to sign in.</li>
           <li>Fees: none.</li>
           <li>Answers: as a rule, by email.</li>
           <li>In the app: you can also delete your account, delete posts, and stop usage analytics in the app (see <a href="#deletion">Deleting data and withdrawing consent</a>).</li>
