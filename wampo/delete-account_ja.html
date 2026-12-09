@@ -87,12 +87,12 @@
     <aside class="toc">
       <div class="toc-label">目次</div>
       <ol>
-        <li><a href="#in-app" class="on">アプリから削除する</a></li>
-        <li><a href="#by-email">アプリがないときに頼む</a></li>
-        <li><a href="#deleted">消すもの</a></li>
-        <li><a href="#kept">残るもの</a></li>
-        <li><a href="#time">かかる時間</a></li>
-        <li><a href="#before">先にしておくこと</a></li>
+        <li><a href="#in-app" class="on">アプリで削除する</a></li>
+        <li><a href="#by-email">メールで依頼する</a></li>
+        <li><a href="#deleted">削除されるデータ</a></li>
+        <li><a href="#kept">削除されないデータ</a></li>
+        <li><a href="#time">削除にかかる期間</a></li>
+        <li><a href="#before">削除の前にご確認ください</a></li>
       </ol>
     </aside>
 
@@ -100,41 +100,58 @@
     <article class="doc-content">
 
       <section id="in-app">
-        <div class="sec-n">01 · アプリから削除する</div>
-        <h2>アプリから削除する</h2>
-        <p>わんぽ（開発者: Shunsuke Maeda）のアカウントと、サーバーに保存したデータを削除する方法です。</p>
-        <p>設定 → アカウント →「アカウントを削除」を押します。サインインし直して本人であることを確かめてから受け付けます。</p>
+        <div class="sec-n">01 · アプリで削除する</div>
+        <h2>アプリで削除する</h2>
+        <p>わんぽ（開発者: Shunsuke Maeda）のアカウントと、サーバーに保存されているデータを削除する方法をご案内します。</p>
+        <p>アプリの［設定］→［アカウント］→［アカウントを削除］から削除できます。本人確認のため、削除の前にもう一度サインインしていただきます。</p>
       </section>
 
       <section id="by-email">
-        <div class="sec-n">02 · アプリがないときに頼む</div>
-        <h2>アプリがないときに頼む</h2>
-        <p><a href="mailto:duck8823@gmail.com">duck8823@gmail.com</a> へ、件名を「アカウントの削除」としてメールを送ってください。本人であることを確かめるため、サインインに使っているメールアドレス（Google、または Apple。Apple で「メールを非公開」にしたときは中継用のアドレス）から送ってください。確かめられないときは、追加でおたずねすることがあります。</p>
+        <div class="sec-n">02 · メールで依頼する</div>
+        <h2>メールで依頼する</h2>
+        <p>アプリを使えない場合は、件名を「アカウントの削除」として <a href="mailto:duck8823@gmail.com">duck8823@gmail.com</a> までご連絡ください。</p>
+        <p>本人確認のため、わんぽのサインインに使っている Google または Apple のメールアドレスから送信してください。Apple の「メールを非公開」を選んだ場合は、中継用のアドレスから送信してください。確認できない場合は、追加でお伺いすることがあります。</p>
       </section>
 
       <section id="deleted">
-        <div class="sec-n">03 · 消すもの</div>
-        <h2>消すもの</h2>
-        <p>すべてのグループのあなたの投稿・ようす・返信と写真・動画・ルート、あなたの名前、グループに入っていた記録、通知の端末登録、Plus の状態の記録、サインインの情報、RevenueCat の顧客情報。あなたが持ち主の犬は、そのプロフィール・目標・写真と、その犬の記録として置いた散歩・ようす・返信もサーバーから消します。</p>
+        <div class="sec-n">03 · 削除されるデータ</div>
+        <h2>削除されるデータ</h2>
+        <ul class="bullets">
+          <li>すべてのグループでの投稿・ようす・返信（写真・動画・ルートを含む）</li>
+          <li>お名前</li>
+          <li>グループへの参加の記録</li>
+          <li>通知のための端末の登録</li>
+          <li>Plus の利用状況の記録</li>
+          <li>サインインの情報</li>
+          <li>RevenueCat の顧客情報</li>
+          <li>あなたが持ち主になっているうちの子のプロフィール・目標・写真と、その子の記録として保存された散歩・ようす・返信</li>
+        </ul>
       </section>
 
       <section id="kept">
-        <div class="sec-n">04 · 残るもの</div>
-        <h2>残るもの</h2>
-        <p>端末の中の散歩の記録と写真は消えません（アプリを削除すると消えます）。サインインの前の匿名の識別子での購入の記録は、その購入から 90 日で消します。Firebase などのサービスの中のバックアップは、各サービスの保持の期間が過ぎると消えます。</p>
+        <div class="sec-n">04 · 削除されないデータ</div>
+        <h2>削除されないデータ</h2>
+        <ul class="bullets">
+          <li>端末に保存されている散歩の記録と写真。アプリを削除すると消えます。</li>
+          <li>サインインする前の購入の記録。匿名の ID にひもづけて保存しており、購入から 90 日後に削除します。</li>
+          <li>Firebase などのサービス内のバックアップ。各サービスの保存期間が過ぎると削除されます。</li>
+        </ul>
       </section>
 
       <section id="time">
-        <div class="sec-n">05 · かかる時間</div>
-        <h2>かかる時間</h2>
-        <p>受け付けてから 30 日以内に削除を終えることを目標にします。</p>
+        <div class="sec-n">05 · 削除にかかる期間</div>
+        <h2>削除にかかる期間</h2>
+        <p>受け付けてから 30 日以内の完了を目指しています。</p>
       </section>
 
       <section id="before">
-        <div class="sec-n">06 · 先にしておくこと</div>
-        <h2>先にしておくこと</h2>
-        <p>管理しているグループがあるときは、そのグループは解散されます。Plus の購読は自動では解約されません。Google Play の定期購入の管理（iPhone で購入したときは App Store）で解約してください。</p>
-        <p>くわしくは<a href="privacy_ja.html#deletion">プライバシーポリシーの「データの削除と同意の撤回」</a>をご覧ください。</p>
+        <div class="sec-n">06 · 削除の前にご確認ください</div>
+        <h2>削除の前にご確認ください</h2>
+        <ul class="bullets">
+          <li>あなたが管理しているグループは解散します。</li>
+          <li>Plus の定期購入は自動では解約されません。Google Play の［定期購入］から解約してください。iPhone で購入した場合は App Store から解約してください。</li>
+        </ul>
+        <p>詳しくは<a href="privacy_ja.html#deletion">プライバシーポリシーの「データの削除と同意の撤回」</a>をご覧ください。</p>
       </section>
 
     </article>
