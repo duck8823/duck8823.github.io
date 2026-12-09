@@ -170,6 +170,7 @@
         <h2>位置情報について</h2>
         <p>位置情報は、上に書いた機能にだけ使います。広告やマーケティング、誰がどこを歩いたかの名簿づくりには使いません。</p>
         <p>位置情報の許可を「常に許可」にすると、スマホをポケットに入れたままでも、背面でルートを記録し続けられます。「使用中のみ許可」でも散歩は始められます。</p>
+        <p>Android の版では、バックグラウンドの位置情報の許可は求めません。散歩を始めると通知に記録中と出し、そのあいだはスマホをポケットに入れたままでもルートを記録します。散歩を終えると記録を止めます。</p>
       </section>
 
       <section id="group">
@@ -179,6 +180,7 @@
 
         <h3>サインイン</h3>
         <p>Sign in with Apple で Firebase Authentication にサインインします。Apple が発行するユーザーの識別子と、Apple から渡されるメールアドレス（「メールを非公開」を選んだときは Apple の中継用アドレス）を Firebase Authentication に保存します。わんぽはこのメールアドレスを機能に使わず、連絡にも使いません。</p>
+        <p>Android の版では、Google でサインインします。Google が発行するユーザーの識別子と、Google から渡されるメールアドレスを Firebase Authentication に保存します。わんぽはこのメールアドレスを機能に使わず、連絡にも使いません。Apple と Google のサインインで同じメールアドレスが渡されたときは、同じわんぽのアカウントになります。</p>
 
         <h3>グループで共有する情報</h3>
         <p>グループに入れた情報は、そのグループのメンバーに見えます。グループの外の人には見せません。</p>
@@ -199,6 +201,7 @@
 
         <h3>Plus の購入</h3>
         <p>Plus は App Store で購入します。購入の状態は RevenueCat で確かめます。サインインしていないときは、RevenueCat が作る匿名の識別子で購入します。サインインすると、その購入をわんぽのアカウントに結び付けます。RevenueCat には、購入を照合するための識別子（サインインの前は匿名の識別子、あとはわんぽのユーザーの識別子）と、App Store の購入の記録が渡ります。サーバーには、RevenueCat から届く購入の記録（サインインの前の匿名の識別子での購入を含みます）と、Plus の状態、期限、確かめた時刻、グループと購入を結び付ける記録を保存します。匿名の識別子での購入の記録は、あとでサインインしたアカウントに Plus を結び付けるためだけに使います。同じ Apple のアカウントで、別のわんぽのアカウントから購入を復元すると、購入はそのアカウントに移ります。支払いの情報（カード番号など）は、わんぽも RevenueCat も受け取りません。</p>
+        <p>Android の版では、Plus は Google Play で購入します。RevenueCat には、App Store の購入の記録の代わりに Google Play の購入の記録が渡ります。同じわんぽのアカウントなら、App Store と Google Play のどちらで購入した Plus も、iPhone と Android の両方で使えます。支払いの情報（カード番号など）は、わんぽも RevenueCat も受け取りません。</p>
       </section>
 
       <section id="external">
@@ -298,6 +301,19 @@
             <dd><a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">https://www.apple.com/legal/privacy/</a></dd>
           </article>
           <article class="svc">
+            <h4>Google（Android の版）<span class="badge">サインイン・購入・正規のアプリの確認</span></h4>
+            <dt>使うサービス</dt>
+            <dd>Google のサインイン、Google Play の購入（Google Play の課金）、Play Integrity、地名の取得（Android の逆ジオコーディング）</dd>
+            <dt>送信データ</dt>
+            <dd>サインインと購入のための情報、正規のアプリかを確かめるための情報。地名を出すときは、その地点の緯度・経度</dd>
+            <dt>利用目的</dt>
+            <dd>Android の版でのサインイン、Plus の購入、不正な通信の防止（App Check）、散歩や天気の地点の地名の表示</dd>
+            <dt>送り先</dt>
+            <dd>Google LLC（米国）</dd>
+            <dt>ポリシー</dt>
+            <dd><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">https://policies.google.com/privacy</a></dd>
+          </article>
+          <article class="svc">
             <h4>Firebase AI Logic / Google Gemini<span class="badge">旧版の散歩の一言</span></h4>
             <dt>送信条件</dt>
             <dd>専用の同意があり、完了した散歩の総経過時間が20分以上のときだけ</dd>
@@ -359,6 +375,7 @@
           <li>Google LLC（Firebase、Google Maps）</li>
           <li>RevenueCat, Inc.（Plus の購入の確認）</li>
           <li>Apple Inc.（サインイン、購入、通知）</li>
+          <li>Google LLC（Android の版のサインインと Google Play の購入）</li>
           <li>Resend（アプリ内のお問い合わせのメールの配送）</li>
         </ul>
         <p>米国には、日本の個人情報保護法にあたる、すべての分野に共通の連邦法がありません。分野ごとの連邦法と州法があります。くわしくは、個人情報保護委員会の<a href="https://www.ppc.go.jp/enforcement/infoprovision/laws/offshore_report_america/" target="_blank" rel="noopener">外国制度（アメリカ合衆国）</a>を参照してください。</p>
@@ -375,6 +392,7 @@
           <li>利用状況の送信: 設定からオフにすると同意を取り下げられます。取り下げたあと、Firebase Analytics へ新たに送ることはありません。Google 側に残る期間は、Google のポリシーに従います。</li>
           <li>1.16.0 (212) 以前の機能搭載版のみ — 散歩の一言コメント: 設定からオフにすると、それ以降はGeminiへ散歩の区分を送りません。20分未満の散歩と同様に、端末内定型文を表示します。</li>
           <li>位置情報・カメラ・写真・通知・マイク・音声認識: iOS の設定から、このアプリのアクセスをいつでもオフにできます。</li>
+          <li>Android の版では、Android の設定から、このアプリのアクセスをいつでもオフにできます。</li>
         </ul>
         <h3>アカウントの削除</h3>
         <p>設定 → アカウント →「アカウントを削除」から削除できます。サインインし直して本人であることを確かめてから受け付けます。受け付けると、アプリを閉じても処理を続け、受け付けてから 30 日以内に削除を終えることを目標にします。自動で進められないときは、アプリで「確認が必要です。お問い合わせください」とお知らせします。お問い合わせいただければ、対応して削除を終えます。</p>
@@ -384,6 +402,7 @@
           <li>持ち主の端末の写し: あなたが持ち主の犬について送った散歩・ようす・返信のうち、持ち主の端末に届いていた写しは、その端末が次にサインインしてアプリを開いたときに消します。バックアップから戻した写しも、同じように消します。</li>
           <li>管理しているグループがあるときは、先にそのグループを解散してから削除します。</li>
           <li>App Store の購読は自動では解約されません。解約は App Store で行います。</li>
+          <li>Google Play の購読も自動では解約されません。解約は Google Play の定期購入の管理で行います。</li>
           <li>この端末の散歩の記録と写真は消えません。消すときは、アプリの削除など別の操作が必要です。</li>
         </ul>
       </section>
@@ -410,6 +429,7 @@
         <ul class="bullets">
           <li>受付: <a href="mailto:duck8823@gmail.com">duck8823@gmail.com</a> へ、求める内容をお送りください。</li>
           <li>本人の確認: サインインに使っている Apple のメールアドレス（「メールを非公開」のときは中継用のアドレス）からお送りください。確かめられないときは、追加でおたずねすることがあります。</li>
+          <li>Android の版でサインインしている方は、サインインに使っている Google のメールアドレスからお送りください。</li>
           <li>手数料: いただきません。</li>
           <li>回答: 原則としてメールでお送りします。</li>
           <li>アプリの中でできること: アカウントの削除、投稿の削除、利用状況の送信の停止は、アプリからもできます（<a href="#deletion">データの削除と同意の撤回</a>）。</li>
